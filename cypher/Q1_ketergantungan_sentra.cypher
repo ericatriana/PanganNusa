@@ -1,17 +1,9 @@
-// =====================================================================
-// Q1 - Erica - Supply Chain Network
-// Kabupaten/kota mana yang memiliki tingkat ketergantungan pasokan tertinggi
-// terhadap satu sentra produksi?
-//
 // Cara kerja:
 //   1. Telusuri semua jalur kiriman aktif dari produsen sampai pengecer.
 //   2. Volume yang sampai = kiriman pertama x porsi kiriman di setiap perantara
 //      (porsi = volume relasi / total kiriman keluar perantara).
 //   3. Jumlahkan per wilayah pengecer dan per wilayah asal (sentra).
 //   4. Ketergantungan = volume dari sentra terbesar / total pasokan wilayah.
-//
-// Ganti komoditas di baris WITH pertama ('bawang_merah' atau 'cabai_merah').
-// =====================================================================
 
 WITH 'bawang_merah' AS komoditas
 MATCH path = (p:Produsen {komoditas: komoditas})-[:SUPPLIES*2..3]->(c:Pengecer)
