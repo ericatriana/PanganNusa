@@ -1,14 +1,3 @@
-// =====================================================================
-// PanganNusa - 01 Impor data ke Neo4j
-// Jalankan setelah 00_constraint.cypher, di Neo4j Browser (Neo4j 5.x).
-// Data dibaca langsung dari GitHub, jadi laptop harus terhubung internet.
-// Aman diulang: semua memakai MERGE, tidak membuat node/relasi dobel.
-//
-// Kalau ingin mengosongkan database dulu, jalankan baris ini terpisah:
-//   MATCH (n) DETACH DELETE n;
-// =====================================================================
-
-
 // ---------- 1. WILAYAH (data riil BPS) ----------
 
 // 1a. Provinsi
