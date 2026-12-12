@@ -1,4 +1,7 @@
 .env
+.env.*
+**/.env.*
+webapp
 .venv
 **/node_modules
 **/.next

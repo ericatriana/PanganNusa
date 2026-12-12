@@ -15,6 +15,9 @@ class GraphController {
             if (!is_string($value) || strlen($value)>200) return response()->json(['error'=>'Parameter '.$key.' tidak valid.'],400);
             $params[$key]=$value;
         }
+        if (!config('graph.url') || (app()->environment('production') && !config('graph.token'))) {
+            return response()->json(['error'=>'Konfigurasi layanan graph belum lengkap.'],503);
+        }
         try {
             $response=Http::acceptJson()->withHeaders(['X-Graph-Token'=>config('graph.token')])->connectTimeout(5)->timeout(180)->get(rtrim(config('graph.url'),'/').'/api/'.$endpoint.($query?'/'.$query:''),$params);
             return response()->json($response->json() ?? ['error'=>'Respons layanan graph tidak valid.'],$response->status())->header('Cache-Control','no-store');

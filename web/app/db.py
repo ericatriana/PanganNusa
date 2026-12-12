@@ -11,7 +11,10 @@ def driver():
     if _driver is None:
         password=os.getenv('NEO4J_PASSWORD')
         if not password: raise RuntimeError('Isi NEO4J_PASSWORD di file .env terlebih dahulu.')
-        _driver=GraphDatabase.driver(os.getenv('NEO4J_URI','bolt://localhost:7687'),auth=(os.getenv('NEO4J_USER','neo4j'),password),connection_timeout=5, max_connection_pool_size=10)
+        uri=os.getenv('NEO4J_URI')
+        if not uri and os.getenv('APP_ENV') == 'production':
+            raise RuntimeError('NEO4J_URI wajib diatur pada production.')
+        _driver=GraphDatabase.driver(uri or 'bolt://localhost:7687',auth=(os.getenv('NEO4J_USER','neo4j'),password),connection_timeout=5, max_connection_pool_size=10)
     return _driver
 
 def session(): return driver().session(database=os.getenv('NEO4J_DATABASE','neo4j'))

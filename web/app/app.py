@@ -41,6 +41,8 @@ def error(e):
 @app.before_request
 def authorize():
     token=os.getenv('GRAPH_API_TOKEN','')
+    if not token and os.getenv('APP_ENV') == 'production':
+        return jsonify(error='Konfigurasi layanan graph belum lengkap.'),503
     if token and not hmac.compare_digest(request.headers.get('X-Graph-Token',''),token):
         return jsonify(error='Akses layanan graph ditolak.'),401
 

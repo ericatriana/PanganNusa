@@ -1,0 +1,11 @@
+.env*
+**/.env*
+node_modules
+vendor
+public/build
+public/hot
+storage
+bootstrap/cache
+.git
+auth.json
+.npmrc

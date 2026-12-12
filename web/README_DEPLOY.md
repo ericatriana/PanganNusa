@@ -1,4 +1,29 @@
-# Deployment PanganNusa — Docker Compose + VPS
+# Deployment PanganNusa
+
+## Vercel Multi-Service
+
+Gunakan root repository (`.`) dan [vercel.json](../vercel.json). Biarkan perintah build, direktori output dan port mengikuti Dockerfile. Jangan aktifkan service tambahan hasil deteksi otomatis.
+
+- `webapp` melayani semua URL publik melalui Apache dan Laravel. Node 22 menjalankan `npm ci` dan `npm run build` untuk menghasilkan `public/build/manifest.json` dan aset Blade.
+- `graph-api` menjalankan Flask dengan Gunicorn. Root `web` menyertakan `cypher/` untuk Q1–Q8. Hanya Laravel yang memanggilnya melalui binding `GRAPH_API_URL`. Jangan isi variabel ini di Dashboard atau tambahkan rewrite langsung ke Flask.
+- Browser memanggil `/api/*` pada domain halaman. Laravel memvalidasi parameter, membatasi permintaan dan mengirim token ke Flask.
+
+### Environment Variables
+
+Gunakan [template root](../.env.example) untuk Production dan Preview. Gunakan database terpisah untuk Preview karena Q2 menulis skor. Jangan unggah file .env ke Git.
+
+1. Atur `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` sesuai origin HTTPS aplikasi, serta pengaturan proxy, sesi, cache dan log sesuai template. Aktifkan kepercayaan proxy hanya di belakang proxy terkontrol.
+2. Buat `APP_KEY` dengan `python -c "import base64,secrets; print('base64:'+base64.b64encode(secrets.token_bytes(32)).decode())"`. Simpan sebagai secret.
+3. Buat `GRAPH_API_TOKEN` dengan `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Gunakan nilai yang sama untuk kedua service. Jangan pakai awalan VITE_ untuk secret.
+4. Isi `NEO4J_URI` dengan URI eksternal yang dapat dijangkau, misalnya `neo4j+s://<host>`, serta `NEO4J_USER`, `NEO4J_PASSWORD` dan `NEO4J_DATABASE`. Siapkan data dan plugin GDS sebelum pengujian. Pastikan akun dapat membuat dan menghapus proyeksi, menulis betweenness dan menjalankan Dijkstra. Build tidak mengimpor data.
+
+### Verifikasi
+
+Dari root repository, uji image menggunakan `docker build -f web/app/Dockerfile web` dan `docker build web/webapp`. Untuk pengujian lokal lengkap gunakan Compose di bawah. Gunicorn memakai port 80 secara default dan 5000 melalui Compose.
+
+Setelah deployment disetujui, cek `/up`, `/`, kelima halaman analisis dan aset melalui HTTPS. Cek `/api/health`, `/api/options`, `/api/dashboard`, lalu jalankan Q1–Q8 beserta visualisasinya. Pastikan tidak ada permintaan browser ke localhost. Cache file dan penguncian GDS berlaku per instance atau proses. Untuk batas permintaan global gunakan cache bersama.
+
+## Docker Compose + VPS
 
 Paket ini menyediakan konfigurasi, bukan hosting yang sudah berjalan. Gunakan VPS Linux dengan Docker Engine dan Compose v2; RAM 8 GB disarankan bila Neo4j/GDS ditempatkan bersama web. Sediakan domain, TLS dan akses server. Jangan menyalin .env asli ke repo publik atau membuka port Bolt/Flask ke internet.
 

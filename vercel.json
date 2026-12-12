@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "webapp": {
+      "root": "web/webapp",
+      "runtime": "container",
+      "entrypoint": "Dockerfile",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "graph-api",
+          "format": "url",
+          "env": "GRAPH_API_URL"
+        }
+      ]
+    },
+    "graph-api": {
+      "root": "web",
+      "runtime": "container",
+      "entrypoint": "app/Dockerfile"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": { "service": "webapp" } }
+  ]
+}
