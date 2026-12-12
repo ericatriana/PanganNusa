@@ -33,8 +33,6 @@ MERGE (b)-[:PART_OF]->(t);
 
 
 // ---------- 3. KOMODITAS (hierarki 4 tingkat) ----------
-// Komoditas > Hortikultura > CabaiMerah > CabaiMerahBesar / CabaiMerahKeriting
-// Komoditas > Hortikultura > BawangMerah
 
 MERGE (h:Komoditas:Hortikultura {id: 'hortikultura'})
 SET h.nama = 'Hortikultura'
@@ -112,12 +110,6 @@ MERGE (h)-[:IN_PERIOD]->(b);
 
 
 // ---------- 7. PELAKU RANTAI PASOK (data sintetis) ----------
-// Label bertingkat:
-//   Pelaku > Produsen > PetaniBawang / PetaniCabai
-//   Pelaku > PedagangBesar > Pengepul / Grosir
-//   Pelaku > PedagangEceran > Pengecer
-//   Pelaku > Konsumen
-//   Pelaku > PasarLuarWilayah
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/synthetic/pelaku.csv' AS r
 MERGE (n:Pelaku {id: r.id})
@@ -149,7 +141,6 @@ SET w.zona = n.zona;
 
 
 // ---------- 8. KIRIMAN BARANG (SUPPLIES, data sintetis) ----------
-// status 'aktif' = kiriman yang berjalan, 'potensial' = jalur pengganti (volume 0)
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/synthetic/pasokan.csv' AS r
 MATCH (a:Pelaku {id: r.dari_id})
