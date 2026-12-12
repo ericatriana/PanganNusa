@@ -1,0 +1,172 @@
+id,tipe,nama,wilayah,zona,komoditas,kapasitas_ton
+PEN_pacitan,Pengecer,Pengecer Pacitan,Pacitan,Barat,,
+PEN_ponorogo,Pengecer,Pengecer Ponorogo,Ponorogo,Barat,,
+PEN_trenggalek,Pengecer,Pengecer Trenggalek,Trenggalek,Selatan,,
+PEN_tulungagung,Pengecer,Pengecer Tulungagung,Tulungagung,Selatan,,
+PEN_blitar,Pengecer,Pengecer Blitar,Blitar,Selatan,,
+PEN_kediri,Pengecer,Pengecer Kediri,Kediri,Selatan,,
+PEN_malang,Pengecer,Pengecer Malang,Malang,Selatan,,
+PEN_lumajang,Pengecer,Pengecer Lumajang,Lumajang,Timur,,
+PEN_jember,Pengecer,Pengecer Jember,Jember,Timur,,
+PEN_banyuwangi,Pengecer,Pengecer Banyuwangi,Banyuwangi,Timur,,
+PEN_bondowoso,Pengecer,Pengecer Bondowoso,Bondowoso,Timur,,
+PEN_situbondo,Pengecer,Pengecer Situbondo,Situbondo,Timur,,
+PEN_probolinggo,Pengecer,Pengecer Probolinggo,Probolinggo,Timur,,
+PEN_pasuruan,Pengecer,Pengecer Pasuruan,Pasuruan,Timur,,
+PEN_sidoarjo,Pengecer,Pengecer Sidoarjo,Sidoarjo,Utara,,
+PEN_mojokerto,Pengecer,Pengecer Mojokerto,Mojokerto,Utara,,
+PEN_jombang,Pengecer,Pengecer Jombang,Jombang,Utara,,
+PEN_nganjuk,Pengecer,Pengecer Nganjuk,Nganjuk,Barat,,
+PEN_madiun,Pengecer,Pengecer Madiun,Madiun,Barat,,
+PEN_magetan,Pengecer,Pengecer Magetan,Magetan,Barat,,
+PEN_ngawi,Pengecer,Pengecer Ngawi,Ngawi,Barat,,
+PEN_bojonegoro,Pengecer,Pengecer Bojonegoro,Bojonegoro,Utara,,
+PEN_tuban,Pengecer,Pengecer Tuban,Tuban,Utara,,
+PEN_lamongan,Pengecer,Pengecer Lamongan,Lamongan,Utara,,
+PEN_gresik,Pengecer,Pengecer Gresik,Gresik,Utara,,
+PEN_bangkalan,Pengecer,Pengecer Bangkalan,Bangkalan,Madura,,
+PEN_sampang,Pengecer,Pengecer Sampang,Sampang,Madura,,
+PEN_pamekasan,Pengecer,Pengecer Pamekasan,Pamekasan,Madura,,
+PEN_sumenep,Pengecer,Pengecer Sumenep,Sumenep,Madura,,
+PEN_kota_kediri,Pengecer,Pengecer Kota Kediri,Kota Kediri,Selatan,,
+PEN_kota_blitar,Pengecer,Pengecer Kota Blitar,Kota Blitar,Selatan,,
+PEN_kota_malang,Pengecer,Pengecer Kota Malang,Kota Malang,Selatan,,
+PEN_kota_probolinggo,Pengecer,Pengecer Kota Probolinggo,Kota Probolinggo,Timur,,
+PEN_kota_pasuruan,Pengecer,Pengecer Kota Pasuruan,Kota Pasuruan,Timur,,
+PEN_kota_mojokerto,Pengecer,Pengecer Kota Mojokerto,Kota Mojokerto,Utara,,
+PEN_kota_madiun,Pengecer,Pengecer Kota Madiun,Kota Madiun,Barat,,
+PEN_kota_surabaya,Pengecer,Pengecer Kota Surabaya,Kota Surabaya,Utara,,
+PEN_kota_batu,Pengecer,Pengecer Kota Batu,Kota Batu,Selatan,,
+KON_pacitan,Konsumen,Konsumen Pacitan,Pacitan,Barat,,
+KON_ponorogo,Konsumen,Konsumen Ponorogo,Ponorogo,Barat,,
+KON_trenggalek,Konsumen,Konsumen Trenggalek,Trenggalek,Selatan,,
+KON_tulungagung,Konsumen,Konsumen Tulungagung,Tulungagung,Selatan,,
+KON_blitar,Konsumen,Konsumen Blitar,Blitar,Selatan,,
+KON_kediri,Konsumen,Konsumen Kediri,Kediri,Selatan,,
+KON_malang,Konsumen,Konsumen Malang,Malang,Selatan,,
+KON_lumajang,Konsumen,Konsumen Lumajang,Lumajang,Timur,,
+KON_jember,Konsumen,Konsumen Jember,Jember,Timur,,
+KON_banyuwangi,Konsumen,Konsumen Banyuwangi,Banyuwangi,Timur,,
+KON_bondowoso,Konsumen,Konsumen Bondowoso,Bondowoso,Timur,,
+KON_situbondo,Konsumen,Konsumen Situbondo,Situbondo,Timur,,
+KON_probolinggo,Konsumen,Konsumen Probolinggo,Probolinggo,Timur,,
+KON_pasuruan,Konsumen,Konsumen Pasuruan,Pasuruan,Timur,,
+KON_sidoarjo,Konsumen,Konsumen Sidoarjo,Sidoarjo,Utara,,
+KON_mojokerto,Konsumen,Konsumen Mojokerto,Mojokerto,Utara,,
+KON_jombang,Konsumen,Konsumen Jombang,Jombang,Utara,,
+KON_nganjuk,Konsumen,Konsumen Nganjuk,Nganjuk,Barat,,
+KON_madiun,Konsumen,Konsumen Madiun,Madiun,Barat,,
+KON_magetan,Konsumen,Konsumen Magetan,Magetan,Barat,,
+KON_ngawi,Konsumen,Konsumen Ngawi,Ngawi,Barat,,
+KON_bojonegoro,Konsumen,Konsumen Bojonegoro,Bojonegoro,Utara,,
+KON_tuban,Konsumen,Konsumen Tuban,Tuban,Utara,,
+KON_lamongan,Konsumen,Konsumen Lamongan,Lamongan,Utara,,
+KON_gresik,Konsumen,Konsumen Gresik,Gresik,Utara,,
+KON_bangkalan,Konsumen,Konsumen Bangkalan,Bangkalan,Madura,,
+KON_sampang,Konsumen,Konsumen Sampang,Sampang,Madura,,
+KON_pamekasan,Konsumen,Konsumen Pamekasan,Pamekasan,Madura,,
+KON_sumenep,Konsumen,Konsumen Sumenep,Sumenep,Madura,,
+KON_kota_kediri,Konsumen,Konsumen Kota Kediri,Kota Kediri,Selatan,,
+KON_kota_blitar,Konsumen,Konsumen Kota Blitar,Kota Blitar,Selatan,,
+KON_kota_malang,Konsumen,Konsumen Kota Malang,Kota Malang,Selatan,,
+KON_kota_probolinggo,Konsumen,Konsumen Kota Probolinggo,Kota Probolinggo,Timur,,
+KON_kota_pasuruan,Konsumen,Konsumen Kota Pasuruan,Kota Pasuruan,Timur,,
+KON_kota_mojokerto,Konsumen,Konsumen Kota Mojokerto,Kota Mojokerto,Utara,,
+KON_kota_madiun,Konsumen,Konsumen Kota Madiun,Kota Madiun,Barat,,
+KON_kota_surabaya,Konsumen,Konsumen Kota Surabaya,Kota Surabaya,Utara,,
+KON_kota_batu,Konsumen,Konsumen Kota Batu,Kota Batu,Selatan,,
+PEN_nganjuk_bawang,Pengepul,Pengepul Nganjuk (bawang merah),Nganjuk,Barat,bawang_merah,267682.209
+PEN_probolinggo_bawang,Pengepul,Pengepul Probolinggo (bawang merah),Probolinggo,Timur,bawang_merah,73770.913
+PEN_malang_bawang,Pengepul,Pengepul Malang (bawang merah),Malang,Selatan,bawang_merah,50330.083
+PEN_sampang_bawang,Pengepul,Pengepul Sampang (bawang merah),Sampang,Madura,bawang_merah,49696.364
+PEN_bojonegoro_bawang,Pengepul,Pengepul Bojonegoro (bawang merah),Bojonegoro,Utara,bawang_merah,53018.652
+PEN_pamekasan_bawang,Pengepul,Pengepul Pamekasan (bawang merah),Pamekasan,Madura,bawang_merah,21185.334
+PEN_sumenep_bawang,Pengepul,Pengepul Sumenep (bawang merah),Sumenep,Madura,bawang_merah,13747.773
+PEN_mojokerto_bawang,Pengepul,Pengepul Mojokerto (bawang merah),Mojokerto,Utara,bawang_merah,17815.673
+PEN_kediri_bawang,Pengepul,Pengepul Kediri (bawang merah),Kediri,Selatan,bawang_merah,23552.208
+PEN_banyuwangi_bawang,Pengepul,Pengepul Banyuwangi (bawang merah),Banyuwangi,Timur,bawang_merah,19603.515
+PRO_pacitan_bawang,Produsen,Produsen Pacitan (bawang merah),Pacitan,Barat,bawang_merah,54.22
+PRO_ponorogo_bawang,Produsen,Produsen Ponorogo (bawang merah),Ponorogo,Barat,bawang_merah,2809.8
+PRO_trenggalek_bawang,Produsen,Produsen Trenggalek (bawang merah),Trenggalek,Selatan,bawang_merah,383.105
+PRO_tulungagung_bawang,Produsen,Produsen Tulungagung (bawang merah),Tulungagung,Selatan,bawang_merah,2151.1
+PRO_blitar_bawang,Produsen,Produsen Blitar (bawang merah),Blitar,Selatan,bawang_merah,3235.9
+PRO_kediri_bawang,Produsen,Produsen Kediri (bawang merah),Kediri,Selatan,bawang_merah,8360.2
+PRO_malang_bawang,Produsen,Produsen Malang (bawang merah),Malang,Selatan,bawang_merah,46611.0
+PRO_lumajang_bawang,Produsen,Produsen Lumajang (bawang merah),Lumajang,Timur,bawang_merah,191.9
+PRO_jember_bawang,Produsen,Produsen Jember (bawang merah),Jember,Timur,bawang_merah,568.3
+PRO_banyuwangi_bawang,Produsen,Produsen Banyuwangi (bawang merah),Banyuwangi,Timur,bawang_merah,7165.6
+PRO_bondowoso_bawang,Produsen,Produsen Bondowoso (bawang merah),Bondowoso,Timur,bawang_merah,218.4
+PRO_situbondo_bawang,Produsen,Produsen Situbondo (bawang merah),Situbondo,Timur,bawang_merah,4111.0
+PRO_probolinggo_bawang,Produsen,Produsen Probolinggo (bawang merah),Probolinggo,Timur,bawang_merah,54355.45
+PRO_pasuruan_bawang,Produsen,Produsen Pasuruan (bawang merah),Pasuruan,Timur,bawang_merah,1832.081
+PRO_sidoarjo_bawang,Produsen,Produsen Sidoarjo (bawang merah),Sidoarjo,Utara,bawang_merah,238.0
+PRO_mojokerto_bawang,Produsen,Produsen Mojokerto (bawang merah),Mojokerto,Utara,bawang_merah,11265.0
+PRO_jombang_bawang,Produsen,Produsen Jombang (bawang merah),Jombang,Utara,bawang_merah,1081.717
+PRO_nganjuk_bawang,Produsen,Produsen Nganjuk (bawang merah),Nganjuk,Barat,bawang_merah,223092.36
+PRO_madiun_bawang,Produsen,Produsen Madiun (bawang merah),Madiun,Barat,bawang_merah,1270.4
+PRO_magetan_bawang,Produsen,Produsen Magetan (bawang merah),Magetan,Barat,bawang_merah,2865.196
+PRO_ngawi_bawang,Produsen,Produsen Ngawi (bawang merah),Ngawi,Barat,bawang_merah,2563.634
+PRO_bojonegoro_bawang,Produsen,Produsen Bojonegoro (bawang merah),Bojonegoro,Utara,bawang_merah,38783.3
+PRO_tuban_bawang,Produsen,Produsen Tuban (bawang merah),Tuban,Utara,bawang_merah,4112.74
+PRO_lamongan_bawang,Produsen,Produsen Lamongan (bawang merah),Lamongan,Utara,bawang_merah,426.01
+PRO_gresik_bawang,Produsen,Produsen Gresik (bawang merah),Gresik,Utara,bawang_merah,126.5
+PRO_bangkalan_bawang,Produsen,Produsen Bangkalan (bawang merah),Bangkalan,Madura,bawang_merah,11.2
+PRO_sampang_bawang,Produsen,Produsen Sampang (bawang merah),Sampang,Madura,bawang_merah,40648.148
+PRO_pamekasan_bawang,Produsen,Produsen Pamekasan (bawang merah),Pamekasan,Madura,bawang_merah,18223.67
+PRO_sumenep_bawang,Produsen,Produsen Sumenep (bawang merah),Sumenep,Madura,bawang_merah,14807.1
+PRO_kota_kediri_bawang,Produsen,Produsen Kota Kediri (bawang merah),Kota Kediri,Selatan,bawang_merah,98.9
+PRO_kota_probolinggo_bawang,Produsen,Produsen Kota Probolinggo (bawang merah),Kota Probolinggo,Timur,bawang_merah,5066.1
+PRO_kota_madiun_bawang,Produsen,Produsen Kota Madiun (bawang merah),Kota Madiun,Barat,bawang_merah,33.1
+PRO_kota_surabaya_bawang,Produsen,Produsen Kota Surabaya (bawang merah),Kota Surabaya,Utara,bawang_merah,6.14
+PRO_kota_batu_bawang,Produsen,Produsen Kota Batu (bawang merah),Kota Batu,Selatan,bawang_merah,3533.956
+GRO_kota_surabaya_bawang,Grosir,Grosir Kota Surabaya (bawang merah),Kota Surabaya,Utara,bawang_merah,45095.319
+GRO_kota_malang_bawang,Grosir,Grosir Kota Malang (bawang merah),Kota Malang,Selatan,bawang_merah,33250.072
+GRO_kota_kediri_bawang,Grosir,Grosir Kota Kediri (bawang merah),Kota Kediri,Selatan,bawang_merah,13715.484
+GRO_kota_madiun_bawang,Grosir,Grosir Kota Madiun (bawang merah),Kota Madiun,Barat,bawang_merah,25959.736
+GRO_jember_bawang,Grosir,Grosir Jember (bawang merah),Jember,Timur,bawang_merah,50711.543
+PEN_malang_cabai,Pengepul,Pengepul Malang (cabai merah),Malang,Selatan,cabai_merah,39804.626
+PEN_kediri_cabai,Pengepul,Pengepul Kediri (cabai merah),Kediri,Selatan,cabai_merah,18749.725
+PEN_pasuruan_cabai,Pengepul,Pengepul Pasuruan (cabai merah),Pasuruan,Timur,cabai_merah,11805.521
+PEN_jember_cabai,Pengepul,Pengepul Jember (cabai merah),Jember,Timur,cabai_merah,12498.853
+PEN_tuban_cabai,Pengepul,Pengepul Tuban (cabai merah),Tuban,Utara,cabai_merah,20786.806
+PEN_banyuwangi_cabai,Pengepul,Pengepul Banyuwangi (cabai merah),Banyuwangi,Timur,cabai_merah,13950.66
+PEN_probolinggo_cabai,Pengepul,Pengepul Probolinggo (cabai merah),Probolinggo,Timur,cabai_merah,9707.446
+PEN_magetan_cabai,Pengepul,Pengepul Magetan (cabai merah),Magetan,Barat,cabai_merah,13954.601
+PEN_blitar_cabai,Pengepul,Pengepul Blitar (cabai merah),Blitar,Selatan,cabai_merah,11733.153
+PEN_lumajang_cabai,Pengepul,Pengepul Lumajang (cabai merah),Lumajang,Timur,cabai_merah,6059.595
+PRO_pacitan_cabai,Produsen,Produsen Pacitan (cabai merah),Pacitan,Barat,cabai_merah,800.64
+PRO_ponorogo_cabai,Produsen,Produsen Ponorogo (cabai merah),Ponorogo,Barat,cabai_merah,906.0
+PRO_trenggalek_cabai,Produsen,Produsen Trenggalek (cabai merah),Trenggalek,Selatan,cabai_merah,301.962
+PRO_tulungagung_cabai,Produsen,Produsen Tulungagung (cabai merah),Tulungagung,Selatan,cabai_merah,1301.985
+PRO_blitar_cabai,Produsen,Produsen Blitar (cabai merah),Blitar,Selatan,cabai_merah,5927.0
+PRO_kediri_cabai,Produsen,Produsen Kediri (cabai merah),Kediri,Selatan,cabai_merah,19227.38
+PRO_malang_cabai,Produsen,Produsen Malang (cabai merah),Malang,Selatan,cabai_merah,32915.794
+PRO_lumajang_cabai,Produsen,Produsen Lumajang (cabai merah),Lumajang,Timur,cabai_merah,5601.95
+PRO_jember_cabai,Produsen,Produsen Jember (cabai merah),Jember,Timur,cabai_merah,9500.0
+PRO_banyuwangi_cabai,Produsen,Produsen Banyuwangi (cabai merah),Banyuwangi,Timur,cabai_merah,8980.758
+PRO_bondowoso_cabai,Produsen,Produsen Bondowoso (cabai merah),Bondowoso,Timur,cabai_merah,347.4
+PRO_situbondo_cabai,Produsen,Produsen Situbondo (cabai merah),Situbondo,Timur,cabai_merah,133.2
+PRO_probolinggo_cabai,Produsen,Produsen Probolinggo (cabai merah),Probolinggo,Timur,cabai_merah,8822.6
+PRO_pasuruan_cabai,Produsen,Produsen Pasuruan (cabai merah),Pasuruan,Timur,cabai_merah,12503.273
+PRO_sidoarjo_cabai,Produsen,Produsen Sidoarjo (cabai merah),Sidoarjo,Utara,cabai_merah,4.0
+PRO_mojokerto_cabai,Produsen,Produsen Mojokerto (cabai merah),Mojokerto,Utara,cabai_merah,477.97
+PRO_jombang_cabai,Produsen,Produsen Jombang (cabai merah),Jombang,Utara,cabai_merah,3202.854
+PRO_nganjuk_cabai,Produsen,Produsen Nganjuk (cabai merah),Nganjuk,Barat,cabai_merah,341.1
+PRO_madiun_cabai,Produsen,Produsen Madiun (cabai merah),Madiun,Barat,cabai_merah,97.8
+PRO_magetan_cabai,Produsen,Produsen Magetan (cabai merah),Magetan,Barat,cabai_merah,6650.3
+PRO_ngawi_cabai,Produsen,Produsen Ngawi (cabai merah),Ngawi,Barat,cabai_merah,3670.474
+PRO_bojonegoro_cabai,Produsen,Produsen Bojonegoro (cabai merah),Bojonegoro,Utara,cabai_merah,1499.46
+PRO_tuban_cabai,Produsen,Produsen Tuban (cabai merah),Tuban,Utara,cabai_merah,9307.765
+PRO_lamongan_cabai,Produsen,Produsen Lamongan (cabai merah),Lamongan,Utara,cabai_merah,90.1
+PRO_gresik_cabai,Produsen,Produsen Gresik (cabai merah),Gresik,Utara,cabai_merah,2376.7
+PRO_bangkalan_cabai,Produsen,Produsen Bangkalan (cabai merah),Bangkalan,Madura,cabai_merah,66.3
+PRO_sampang_cabai,Produsen,Produsen Sampang (cabai merah),Sampang,Madura,cabai_merah,1024.236
+PRO_pamekasan_cabai,Produsen,Produsen Pamekasan (cabai merah),Pamekasan,Madura,cabai_merah,737.24
+PRO_sumenep_cabai,Produsen,Produsen Sumenep (cabai merah),Sumenep,Madura,cabai_merah,1007.1
+PRO_kota_kediri_cabai,Produsen,Produsen Kota Kediri (cabai merah),Kota Kediri,Selatan,cabai_merah,79.43
+PRO_kota_blitar_cabai,Produsen,Produsen Kota Blitar (cabai merah),Kota Blitar,Selatan,cabai_merah,59.9
+PRO_kota_malang_cabai,Produsen,Produsen Kota Malang (cabai merah),Kota Malang,Selatan,cabai_merah,15.5
+PRO_kota_probolinggo_cabai,Produsen,Produsen Kota Probolinggo (cabai merah),Kota Probolinggo,Timur,cabai_merah,14.8
+PRO_kota_pasuruan_cabai,Produsen,Produsen Kota Pasuruan (cabai merah),Kota Pasuruan,Timur,cabai_merah,1.97
+PRO_kota_surabaya_cabai,Produsen,Produsen Kota Surabaya (cabai merah),Kota Surabaya,Utara,cabai_merah,6.0
+PRO_kota_batu_cabai,Produsen,Produsen Kota Batu (cabai merah),Kota Batu,Selatan,cabai_merah,2199.371
