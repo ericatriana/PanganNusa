@@ -1,13 +1,3 @@
-// =====================================================================
-// Q2 - Erica - Supply Chain Network
-// Pelaku distribusi mana yang paling kritis, diukur dari tambahan kekurangan
-// pasokan wilayah jika pelaku tersebut terganggu, dengan volume yang ditangani
-// dan Betweenness Centrality sebagai indikator pendukung?
-//
-// Jalankan 4 langkah di bawah secara berurutan.
-// Penalaran graph: Betweenness Centrality (plugin Graph Data Science).
-// =====================================================================
-
 // Langkah 1. Hapus graph proyeksi lama kalau ada (aman walau belum ada)
 CALL gds.graph.drop('pn_aktif', false) YIELD graphName
 RETURN graphName;
