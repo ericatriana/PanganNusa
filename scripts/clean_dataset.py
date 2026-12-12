@@ -9,9 +9,9 @@ YEAR=2025
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--input',type=Path,default=Path(__file__).resolve().parent/'data_raw')
-    p.add_argument('--output',type=Path,default=Path(__file__).resolve().parent/'data_clean')
-    p.add_argument('--wilayah-harga',default='BELUM_DIKONFIRMASI',help='Isi Jawa Timur hanya jika filter ketiga ekspor telah dipastikan.')
+    p.add_argument('--input',type=Path,default=Path(__file__).resolve().parent.parent/'data'/'raw')
+    p.add_argument('--output',type=Path,default=Path(__file__).resolve().parent.parent/'data'/'clean')
+    p.add_argument('--wilayah-harga',default='Jawa Timur',help='Isi Jawa Timur hanya jika filter ketiga ekspor telah dipastikan.')
     a=p.parse_args(); src=a.input; out=a.output
     def find(pattern):
         files=list(src.glob(pattern))
