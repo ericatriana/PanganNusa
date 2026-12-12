@@ -1,9 +1,3 @@
-// =====================================================================
-// PanganNusa - 02 Cek hasil impor
-// Jalankan satu per satu setelah 01_import.cypher.
-// Angka "seharusnya" dihitung dari file CSV di GitHub.
-// =====================================================================
-
 // Cek 1. Jumlah node per kelas utama
 // Seharusnya: Pelaku 172, Produksi 152, Kebutuhan 76, Harga 48, Wilayah 39,
 //             Periode 13, Risiko 6, Komoditas 5  (total 511 node)
