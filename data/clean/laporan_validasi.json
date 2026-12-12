@@ -14,12 +14,12 @@
     "cabai_merah": "140200.312"
   },
   "asumsi": [
-    "Header penduduk menyebut ribu; nilai ditafsirkan jiwa, perlu konfirmasi BPS.",
-    "Tanda strip produksi diasumsikan nol sementara; lihat audit.",
+    "Header penduduk menyebut ribu, tetapi nilainya jiwa: total Jawa Timur 42.089.271 dengan persentase 100% dan setiap wilayah sesuai kolom persentase.",
+    "Tanda strip produksi = nol: jumlah 38 wilayah dengan strip = 0 sama persis dengan baris total Jawa Timur BPS untuk bawang merah, cabai besar, dan cabai keriting.",
     "Konsumsi diekstrak manual dari narasi dan tabel PDF halaman 34–36: bawang 0.287 dan cabai 0.08 kg/orang/bulan.",
     "Harga bawang ukuran sedang identik dengan agregat pada semua tanggal dan tiga tingkat; baris redundan dihapus.",
-    "Harga adalah 12 tanggal pengamatan, bukan rerata bulanan.",
-    "Wilayah harga: BELUM_DIKONFIRMASI",
+    "Harga dari PIHPS Laporan Bulanan Jawa Timur (dicocokkan manual di situs PIHPS, 12 Des 2026); nilai tiap bulan = harga tanggal pertama yang tercatat, bukan rerata bulanan.",
+    "Wilayah harga: Jawa Timur",
     "Produksi agregat cabai tidak boleh dijumlahkan ulang dengan subkategori.",
     "Tidak menghitung kebutuhan, surplus/defisit, selisih harga atau hasil kueri.",
     "Poldis 2022 hanya referensi historis, bukan tabel transaksi."
