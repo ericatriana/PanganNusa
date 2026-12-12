@@ -1,0 +1,7 @@
+id,wilayah,komoditas,jenis,penurunan_persen,status
+RSK_01,Kabupaten Nganjuk,bawang_merah,banjir,50,skenario_simulasi
+RSK_02,Kabupaten Probolinggo,bawang_merah,gagal_panen,40,skenario_simulasi
+RSK_03,Kabupaten Malang,cabai_merah,gagal_panen,50,skenario_simulasi
+RSK_04,Kabupaten Kediri,cabai_merah,serangan_hama,30,skenario_simulasi
+RSK_05,Kabupaten Sampang,bawang_merah,kekeringan,30,skenario_simulasi
+RSK_06,Kabupaten Pasuruan,cabai_merah,gagal_panen,100,skenario_simulasi

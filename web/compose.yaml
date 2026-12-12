@@ -1,0 +1,31 @@
+# Connect to an already imported Neo4j instance (local host gateway or external private server).
+# For fresh self-hosted DB, add compose.neo4j.yaml as documented.
+services:
+  graph-api:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: webapp/Dockerfile
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      TRUST_REVERSE_PROXY: "true"
+      APP_KEY: ${LARAVEL_APP_KEY:?Set LARAVEL_APP_KEY in .env}
+      APP_URL: ${PUBLIC_URL:-http://localhost:8000}
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      LOG_CHANNEL: stderr
+      GRAPH_API_URL: http://graph-api:5000
+      GRAPH_API_TOKEN: ${GRAPH_API_TOKEN:?Set GRAPH_API_TOKEN in .env}
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:8000:80"
+    depends_on:
+      - graph-api
+    restart: unless-stopped

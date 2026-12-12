@@ -1,0 +1,13 @@
+.env
+.venv
+**/node_modules
+**/.next
+**/__pycache__
+data/raw
+reference_outputs
+.git
+**/.env
+**/vendor
+**/public/build
+**/public/hot
+**/storage/logs/*

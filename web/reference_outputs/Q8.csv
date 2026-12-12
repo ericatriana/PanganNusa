@@ -1,0 +1,55 @@
+komoditas,tanggal,tingkat,harga_awal_rp_kg,harga_akhir_rp_kg,selisih_rp_kg,prioritas
+bawang_merah,2025-08-01,produsen_ke_pedagang_besar,31550,43900,12350,"[
+  {
+    volume_ton: 40097.6,
+    wilayah: Kota Surabaya,
+    indikator_nilai_selisih_juta_rp: 495205.3
+  },
+  {
+    volume_ton: 39172.1,
+    wilayah: Kabupaten Jember,
+    indikator_nilai_selisih_juta_rp: 483775.0
+  },
+  {
+    volume_ton: 29998.5,
+    wilayah: Kota Malang,
+    indikator_nilai_selisih_juta_rp: 370481.7
+  },
+  {
+    volume_ton: 22929.8,
+    wilayah: Kota Madiun,
+    indikator_nilai_selisih_juta_rp: 283182.6
+  },
+  {
+    volume_ton: 12757.5,
+    wilayah: Kota Kediri,
+    indikator_nilai_selisih_juta_rp: 157555.2
+  }
+]"
+cabai_merah,2025-03-03,pedagang_besar_ke_pasar,44700,62250,17550,"[
+  {
+    volume_ton: 2814.3,
+    wilayah: Kota Surabaya,
+    indikator_nilai_selisih_juta_rp: 49391.8
+  },
+  {
+    volume_ton: 2645.2,
+    wilayah: Kabupaten Malang,
+    indikator_nilai_selisih_juta_rp: 46423.6
+  },
+  {
+    volume_ton: 2515.3,
+    wilayah: Kabupaten Jember,
+    indikator_nilai_selisih_juta_rp: 44144.0
+  },
+  {
+    volume_ton: 2105.9,
+    wilayah: Kabupaten Sidoarjo,
+    indikator_nilai_selisih_juta_rp: 36959.3
+  },
+  {
+    volume_ton: 1694.0,
+    wilayah: Kabupaten Banyuwangi,
+    indikator_nilai_selisih_juta_rp: 29729.0
+  }
+]"

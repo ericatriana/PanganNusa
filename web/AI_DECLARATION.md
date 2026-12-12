@@ -1,0 +1,2 @@
+# Draf deklarasi penggunaan AI (perlu diperiksa kelompok)
+ChatGPT digunakan untuk membantu penyusunan rancangan, dokumentasi, pembuatan kode aplikasi, pengemasan dan pemeriksaan awal. Dataset, pemilihan metode, kueri asli, hasil ekspor Neo4j dan keputusan pemodelan berasal dari pekerjaan kelompok dan sumber yang disebutkan. Kelompok bertanggung jawab memeriksa, menjalankan, memahami, menguji, dan mempertanggungjawabkan seluruh hasil final; deklarasi ini harus disesuaikan dengan kontribusi sebenarnya sebelum dikumpulkan.

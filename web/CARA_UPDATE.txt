@@ -1,0 +1,1 @@
+Hentikan server (Ctrl+C). Ekstrak ZIP ini. Salin folder webapp langsung ke folder PanganNusa-main yang sudah digunakan. Pilih Replace the files in the destination. Jalankan python start.py dari root, kemudian Ctrl+F5 di browser. Jangan hapus project lama. Tidak ada perubahan pada .env, backend, data, Cypher atau routes.

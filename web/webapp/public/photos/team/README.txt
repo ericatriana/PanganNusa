@@ -1,0 +1,1 @@
+Tambahkan foto asli anggota dengan izin pemiliknya. Gunakan nama file erica.jpg, nabila.jpg, rahma.jpg, nasyita.jpg. Disarankan rasio 4:5 dan ukuran sekitar 800x1000. Foto ditampilkan otomatis jika file tersedia; jika belum, situs menampilkan inisial, bukan foto orang lain. Tidak perlu mengubah kode atau membangun ulang aset untuk mengganti foto.
