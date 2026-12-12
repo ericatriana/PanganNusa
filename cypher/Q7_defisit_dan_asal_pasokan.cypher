@@ -1,16 +1,4 @@
-// =====================================================================
-// Q7 - Nasyita - Supply & Price Analysis
-// Wilayah mana yang mengalami defisit produksi lokal, berapa porsi kebutuhannya
-// yang dipenuhi dari luar wilayah, dan dari sentra mana pasokan tersebut berasal?
-//
-// Cara kerja:
-//   1. Defisit lokal = kebutuhan - produksi wilayah sendiri (hanya yang positif).
-//   2. Untuk pengecer di wilayah defisit, telusuri kiriman aktif mundur sampai produsen asal.
-//   3. Pisahkan barang dari produsen wilayah sendiri (lokal) dan dari luar wilayah.
-//
-// Ganti komoditas di baris WITH pertama ('bawang_merah' atau 'cabai_merah').
-// =====================================================================
-
+// Q7 - Nasyita: Defisit lokal dan asal pasokan
 WITH 'bawang_merah' AS komoditas
 MATCH (w:Wilayah)-[:HAS_DEMAND]->(d:Kebutuhan)-[:FOR_COMMODITY]->(k:Komoditas {id: komoditas})
 OPTIONAL MATCH (w)-[:HAS_PRODUCTION]->(pr:Produksi)-[:FOR_COMMODITY]->(k)
@@ -38,16 +26,3 @@ RETURN w.id AS wilayah,
        utama.asal AS sentra_asal_utama,
        round(utama.volume, 1) AS volume_dari_sentra_utama_ton
 ORDER BY defisit_lokal_ton DESC;
-
-// Hasil seharusnya (bawang_merah): 24 wilayah, 10 teratas:
-// wilayah             | produksi | kebutuhan | defisit  | % dari luar | sentra asal utama
-// Kota Surabaya       | 6.1      | 10096.5   | 10090.3  | 100.0       | Kabupaten Bojonegoro
-// Kabupaten Jember    | 568.3    | 9023.7    | 8455.4   | 98.9        | Kabupaten Probolinggo
-// Kabupaten Sidoarjo  | 238.0    | 7555.1    | 7317.1   | 99.4        | Kabupaten Bojonegoro
-// Kabupaten Gresik    | 126.5    | 4743.4    | 4616.9   | 99.8        | Kabupaten Bojonegoro
-// Kabupaten Lamongan  | 426.0    | 4774.7    | 4348.7   | 99.5        | Kabupaten Bojonegoro
-// Kabupaten Pasuruan  | 1832.1   | 5749.4    | 3917.3   | 98.4        | Kabupaten Probolinggo
-// Kabupaten Bangkalan | 11.2     | 3833.0    | 3821.8   | 100.0       | Kabupaten Malang
-// Kabupaten Lumajang  | 191.9    | 3968.4    | 3776.5   | 99.8        | Kabupaten Probolinggo
-// Kabupaten Jombang   | 1081.7   | 4731.3    | 3649.6   | 98.1        | Kabupaten Bojonegoro
-// Kota Malang         | 0.0      | 3030.3    | 3030.3   | 100.0       | Kabupaten Malang

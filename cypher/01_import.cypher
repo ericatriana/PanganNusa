@@ -1,10 +1,11 @@
-// ---------- 1. WILAYAH (data riil BPS) ----------
+// 01 - Impor data
+// ---------- 1. WILAYAH ----------
 
 // 1a. Provinsi
 MERGE (p:Wilayah:Provinsi {id: 'Jawa Timur'})
 SET p.nama = 'Jawa Timur', p.jenis_data = 'riil';
 
-// 1b. Kabupaten/Kota + jumlah penduduk, terhubung ke Provinsi (PART_OF)
+// 1b. Kabupaten/Kota + jumlah penduduk, terhubung ke Provinsi
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/clean/wilayah_penduduk.csv' AS r
 MERGE (w:Wilayah {id: r.wilayah})
 SET w.nama = r.wilayah,
@@ -19,8 +20,7 @@ WITH w
 MATCH (p:Provinsi {id: 'Jawa Timur'})
 MERGE (w)-[:PART_OF]->(p);
 
-
-// ---------- 2. PERIODE (tahun 2025 dan 12 bulan) ----------
+// ---------- 2. PERIODE ----------
 
 MERGE (t:Periode:Tahun {id: '2025'})
 SET t.tahun = 2025, t.nama = 'Tahun 2025';
@@ -31,8 +31,7 @@ MERGE (b:Periode:Bulan {id: '2025-' + right('0' + toString(m), 2)})
 SET b.tahun = 2025, b.bulan = m
 MERGE (b)-[:PART_OF]->(t);
 
-
-// ---------- 3. KOMODITAS (hierarki 4 tingkat) ----------
+// ---------- 3. KOMODITAS ----------
 
 MERGE (h:Komoditas:Hortikultura {id: 'hortikultura'})
 SET h.nama = 'Hortikultura'
@@ -49,14 +48,13 @@ MERGE (c)-[:PART_OF]->(h)
 MERGE (cb)-[:PART_OF]->(c)
 MERGE (ck)-[:PART_OF]->(c);
 
-// 3b. Konsumsi per kapita (BPS Susenas 2025) sebagai atribut komoditas
+// 3b. Konsumsi per kapita sebagai atribut komoditas
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/clean/konsumsi_per_kapita.csv' AS r
 MATCH (k:Komoditas {id: r.komoditas})
 SET k.konsumsi_kg_orang_bulan = toFloat(r.konsumsi_kg_orang_bulan),
     k.sumber_konsumsi = r.sumber;
 
-
-// ---------- 4. PRODUKSI (data riil BPS 2025) ----------
+// ---------- 4. PRODUKSI ----------
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/clean/produksi.csv' AS r
 MATCH (w:Wilayah {id: r.wilayah})
@@ -72,8 +70,7 @@ MERGE (w)-[:HAS_PRODUCTION]->(p)
 MERGE (p)-[:FOR_COMMODITY]->(k)
 MERGE (p)-[:IN_PERIOD]->(t);
 
-
-// ---------- 5. KEBUTUHAN (estimasi: penduduk x konsumsi x 12 / 1000) ----------
+// ---------- 5. KEBUTUHAN ----------
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/synthetic/kebutuhan.csv' AS r
 MATCH (w:Wilayah {id: r.wilayah})
@@ -88,8 +85,7 @@ MERGE (w)-[:HAS_DEMAND]->(d)
 MERGE (d)-[:FOR_COMMODITY]->(k)
 MERGE (d)-[:IN_PERIOD]->(t);
 
-
-// ---------- 6. HARGA (data riil PIHPS, Laporan Bulanan Jawa Timur) ----------
+// ---------- 6. HARGA ----------
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/clean/harga.csv' AS r
 MATCH (w:Wilayah {id: r.wilayah})
@@ -108,8 +104,7 @@ MERGE (w)-[:HAS_PRICE]->(h)
 MERGE (h)-[:FOR_COMMODITY]->(k)
 MERGE (h)-[:IN_PERIOD]->(b);
 
-
-// ---------- 7. PELAKU RANTAI PASOK (data sintetis) ----------
+// ---------- 7. PELAKU RANTAI PASOK ----------
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/synthetic/pelaku.csv' AS r
 MERGE (n:Pelaku {id: r.id})
@@ -129,18 +124,17 @@ FOREACH (_ IN CASE WHEN r.tipe = 'Pengecer' THEN [1] ELSE [] END | SET n:Pedagan
 FOREACH (_ IN CASE WHEN r.tipe = 'Konsumen' THEN [1] ELSE [] END | SET n:Konsumen)
 FOREACH (_ IN CASE WHEN r.tipe = 'PasarLuarWilayah' THEN [1] ELSE [] END | SET n:PasarLuarWilayah);
 
-// 7b. Lokasi pelaku (LOCATED_IN). Pasar Luar Wilayah tidak punya wilayah di Jawa Timur.
+// 7b. Lokasi pelaku
 MATCH (n:Pelaku)
 MATCH (w:Wilayah {id: n.wilayah})
 MERGE (n)-[:LOCATED_IN]->(w);
 
-// 7c. Zona (asumsi pembagian 5 zona) disalin ke wilayah
+// 7c. Zona disalin ke wilayah
 MATCH (n:Pelaku)-[:LOCATED_IN]->(w:Wilayah)
 WHERE n.zona IS NOT NULL
 SET w.zona = n.zona;
 
-
-// ---------- 8. KIRIMAN BARANG (SUPPLIES, data sintetis) ----------
+// ---------- 8. KIRIMAN BARANG ----------
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/synthetic/pasokan.csv' AS r
 MATCH (a:Pelaku {id: r.dari_id})
@@ -153,16 +147,15 @@ SET s.status = r.status,
     s.waktu_jam = toFloat(r.waktu_jam),
     s.jenis_data = 'sintetis';
 
-
 // ---------- 9. KOMODITAS YANG DITANGANI / DIKONSUMSI ----------
 
-// 9a. Produsen, pengepul, grosir: dari kolom komoditas
+// 9a. Produsen, pengepul, grosir
 MATCH (n:Pelaku)
 WHERE n.komoditas IS NOT NULL
 MATCH (k:Komoditas {id: n.komoditas})
 MERGE (n)-[:HANDLES]->(k);
 
-// 9b. Pengecer dan Pasar Luar Wilayah: dari kiriman yang mereka terima
+// 9b. Pengecer dan Pasar Luar Wilayah
 MATCH ()-[s:SUPPLIES {status: 'aktif'}]->(n:Pelaku)
 WHERE n:Pengecer OR n:PasarLuarWilayah
 MATCH (k:Komoditas {id: s.komoditas})
@@ -173,11 +166,9 @@ MATCH ()-[s:SUPPLIES {status: 'aktif'}]->(n:Konsumen)
 MATCH (k:Komoditas {id: s.komoditas})
 MERGE (n)-[:CONSUMES]->(k);
 
-
 // ---------- 10. VOLUME MASUK DAN KELUAR TIAP PELAKU ----------
-// Dipakai Q1, Q4, Q7 untuk menghitung porsi kiriman di setiap langkah jalur.
 
-// 10a. Pelaku satu komoditas (produsen, pengepul, grosir)
+// 10a. Pelaku satu komoditas
 MATCH (n:Pelaku)
 WHERE n.komoditas IS NOT NULL
 OPTIONAL MATCH (n)-[o:SUPPLIES {status: 'aktif'}]->()
@@ -186,7 +177,7 @@ OPTIONAL MATCH ()-[i:SUPPLIES {status: 'aktif'}]->(n)
 WITH n, keluar, coalesce(sum(i.volume_ton), 0) AS masuk
 SET n.volume_keluar_ton = keluar, n.volume_masuk_ton = masuk;
 
-// 10b. Pengecer, konsumen, pasar luar wilayah menangani dua komoditas: dipisah per komoditas
+// 10b. Pengecer, konsumen, pasar luar wilayah menangani dua komoditas
 MATCH (n:Pelaku)
 WHERE n.komoditas IS NULL
 OPTIONAL MATCH ()-[ib:SUPPLIES {status: 'aktif', komoditas: 'bawang_merah'}]->(n)
@@ -196,8 +187,7 @@ WITH n, masuk_bawang, coalesce(sum(ic.volume_ton), 0) AS masuk_cabai
 SET n.masuk_bawang_merah_ton = masuk_bawang,
     n.masuk_cabai_merah_ton = masuk_cabai;
 
-
-// ---------- 11. SKENARIO RISIKO (sintetis) ----------
+// ---------- 11. SKENARIO RISIKO ----------
 
 LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/ericatriana/PanganNusa/main/data/synthetic/risiko.csv' AS r
 MATCH (w:Wilayah {id: r.wilayah})

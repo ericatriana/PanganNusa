@@ -1,22 +1,4 @@
-// =====================================================================
-// Q8 - Nasyita - Supply & Price Analysis
-// Pada tanggal dan tingkat distribusi mana selisih harga positif terbesar terjadi,
-// serta jalur distribusi dan wilayah penerima mana yang menyalurkan volume
-// terbesar pada tingkat tersebut?
-//
-// Cara kerja:
-//   1. Dari node Harga (PIHPS, riil), hitung selisih antartingkat yang berdekatan:
-//      pedagang besar - produsen, dan pasar tradisional - pedagang besar.
-//   2. Ambil selisih positif terbesar per komoditas.
-//   3. Petakan tingkat harga ke pelaku di jaringan (keputusan kelompok no. 7):
-//      pedagang besar = Pengepul untuk cabai, Grosir untuk bawang.
-//   4. Telusuri kiriman aktif pada tingkat itu, urutkan wilayah penerima berdasarkan volume.
-//
-// Catatan: harga adalah data riil tingkat provinsi; jaringan adalah data sintetis.
-// Indikator nilai = volume x selisih harga, hanya untuk prioritas evaluasi,
-// BUKAN keuntungan pedagang.
-// =====================================================================
-
+// Q8 - Nasyita: Selisih harga dan jalur prioritas
 MATCH (h:Harga)-[:FOR_COMMODITY]->(k:Komoditas)
 WHERE k.id IN ['bawang_merah', 'cabai_merah']
 UNWIND [
@@ -54,11 +36,3 @@ RETURN k.id AS komoditas,
        top.selisih AS selisih_rp_kg,
        prioritas
 ORDER BY komoditas;
-
-// Hasil seharusnya:
-// bawang_merah | 2025-08-01 | produsen_ke_pedagang_besar | 31550 | 43900 | 12350
-//   prioritas: Kota Surabaya 40097.6 | Kabupaten Jember 39172.1 | Kota Malang 29998.5 |
-//              Kota Madiun 22929.8 | Kota Kediri 12757.5
-// cabai_merah  | 2025-03-03 | pedagang_besar_ke_pasar    | 44700 | 62250 | 17550
-//   prioritas: Kota Surabaya 2814.3 | Kabupaten Malang 2645.2 | Kabupaten Jember 2515.3 |
-//              Kabupaten Sidoarjo 2105.9 | Kabupaten Banyuwangi 1694.0
