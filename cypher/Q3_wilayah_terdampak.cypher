@@ -1,16 +1,8 @@
-// =====================================================================
-// Q3 - Nabila - Disruption Simulation
-// Kabupaten/kota mana saja yang berpotensi terdampak apabila terjadi gangguan
-// pada suatu sentra produksi?
-//
 // Cara kerja:
 //   1. Ambil skenario dari node Risiko (wilayah sentra, komoditas, persen penurunan).
 //   2. Mulai dari produsen di sentra itu, telusuri kiriman aktif sampai pengecer.
 //   3. Barang yang hilang di setiap jalur = volume yang sampai x persen penurunan.
 //      (aturan: setiap pelaku mengurangi kirimannya sebanding dengan barang yang hilang)
-//
-// Ganti skenario di baris WITH pertama: 'RSK_01' sampai 'RSK_06'.
-// =====================================================================
 
 WITH 'RSK_01' AS skenario
 MATCH (w:Wilayah)-[:HAS_RISK]->(x:Risiko {id: skenario})-[:FOR_COMMODITY]->(k:Komoditas)
