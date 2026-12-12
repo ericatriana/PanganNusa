@@ -1,10 +1,3 @@
-// =====================================================================
-// PanganNusa - 00 Constraint
-// Jalankan SEKALI sebelum 01_import.cypher.
-// Fungsi: memastikan setiap node punya id unik (tidak dobel saat impor diulang).
-// Neo4j 5.x
-// =====================================================================
-
 CREATE CONSTRAINT wilayah_id   IF NOT EXISTS FOR (n:Wilayah)   REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT komoditas_id IF NOT EXISTS FOR (n:Komoditas) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT periode_id   IF NOT EXISTS FOR (n:Periode)   REQUIRE n.id IS UNIQUE;
