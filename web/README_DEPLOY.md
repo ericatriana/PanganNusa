@@ -15,7 +15,8 @@ Gunakan [template root](../.env.example) untuk Production dan Preview. Gunakan d
 1. Atur `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` sesuai origin HTTPS aplikasi, serta pengaturan proxy, sesi, cache dan log sesuai template. Aktifkan kepercayaan proxy hanya di belakang proxy terkontrol.
 2. Buat `APP_KEY` dengan `python -c "import base64,secrets; print('base64:'+base64.b64encode(secrets.token_bytes(32)).decode())"`. Simpan sebagai secret.
 3. Buat `GRAPH_API_TOKEN` dengan `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Gunakan nilai yang sama untuk kedua service. Jangan pakai awalan VITE_ untuk secret.
-4. Isi `NEO4J_URI` dengan URI eksternal yang dapat dijangkau, misalnya `neo4j+s://<host>`, serta `NEO4J_USER`, `NEO4J_PASSWORD` dan `NEO4J_DATABASE`. Siapkan data dan plugin GDS sebelum pengujian. Pastikan akun dapat membuat dan menghapus proyeksi, menulis betweenness dan menjalankan Dijkstra. Build tidak mengimpor data.
+4. Isi `NEO4J_URI`, `NEO4J_USER` (dari `NEO4J_USERNAME`), `NEO4J_PASSWORD` dan `NEO4J_DATABASE` sesuai file kredensial Aura. Jalankan `python web/app/import_local.py` sekali pada database kosong dengan variabel tersebut. Build tidak mengimpor data.
+5. Pada AuraDB Free pilih `GRAPH_ENGINE=networkx`. Flask menghitung betweenness Q2 dan jalur Dijkstra Q6 dari data Neo4j tanpa menyimpan skor. Tanpa variabel ini, mode GDS asli tetap digunakan dan perlu izin mengelola proyeksi serta menulis skor.
 
 ### Verifikasi
 

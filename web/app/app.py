@@ -14,9 +14,22 @@ def params():
     if p['komoditas'] not in COMMODITIES or p['skenario'] not in {f'RSK_{i:02}' for i in range(1,7)} or any(len(str(v))>200 for v in p.values()):raise ValueError('Parameter tidak valid.')
     return p
 
-def execute(s,q,p):
+def use_networkx(q):
+    return q in ('Q2','Q6') and os.getenv('GRAPH_ENGINE') == 'networkx'
+
+def active_steps(q):
     steps=query_steps(q)
+    if use_networkx(q):
+        from free_graph import free_steps
+        return free_steps(q, steps)
+    return steps
+
+def execute(s,q,p,computed=None):
+    steps=active_steps(q)
     if q not in ('Q2','Q6'):return rows(s,steps[0],p)
+    if use_networkx(q):
+        from free_graph import calculate
+        return calculate(s, q, p, steps, computed if computed is not None else {})
     with gds_lock:
         try:
             for step in steps[:-1]:run(s,step,p)
@@ -72,8 +85,9 @@ def query(q):
     if q not in {f'Q{i}' for i in range(1,9)}:raise ValueError('Kueri tidak ditemukan.')
     p=params()
     with session() as s:
-        result=execute(s,q,p)
-        steps=query_steps(q)
+        computed={}
+        result=execute(s,q,p,computed)
+        steps=active_steps(q)
         payload=dict(rows=result,cypher=';\n\n'.join(steps)+';',parameters={k:v for k,v in p.items() if k!='projection' or q in ('Q2','Q6')},mode='live')
         if q in ('Q3','Q4'):
             field='pasokan_hilang_ton' if q=='Q3' else 'kekurangan_ton'
@@ -82,7 +96,11 @@ def query(q):
             payload['cypher']+='\n\n// Ringkasan untuk tampilan web\n'+summary_query+';'
         if q=='Q6':
             payload['note']='Q6 asli menilai jalur dan biaya; cek Q5 untuk memastikan barang dapat dialihkan mencukupi. Tidak ada penyaringan tambahan pada Q6.'
-        if q=='Q2' or q=='Q6':
+        if use_networkx(q):
+            payload['parameters'].pop('projection',None)
+            payload['parameters'].update(computed)
+            payload['cypher']='// NetworkX menghitung '+('betweenness ($scores)' if q=='Q2' else 'jalur Dijkstra ($paths)')+' dari data Neo4j.\n'+payload['cypher']
+        elif q in ('Q2','Q6'):
             payload['cypher']+='\n\n// Bersihkan proyeksi sementara\nCALL gds.graph.drop($projection,false) YIELD graphName RETURN graphName;' 
         if q=='Q8':payload['harga']={k:rows(s,PRICES,{**p,'komoditas':k}) for k in sorted(COMMODITIES)}
         return jsonify(**payload)
